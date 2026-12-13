@@ -34,8 +34,8 @@ Question → embedding → top-k similar chunks → Gemini → Answer + sources
 chat_with_bdf/
 ├── app.py                  # Streamlit chat UI
 ├── requirements.txt
-├── .env                    # your API key (not committed)
-├── chroma_db/              # vector store (not committed)
+├── .env                   
+├── chroma_db/            
 └── src/
     ├── __init__.py
     └── modules/
