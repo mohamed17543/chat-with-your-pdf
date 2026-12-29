@@ -1,5 +1,7 @@
 # 📄 Chat with your PDF (RAG)
 
+**[Live demo](https://chat-with-your-pdf-rag.streamlit.app)**
+
 A simple Retrieval-Augmented Generation (RAG) app. Upload a PDF, ask questions in a chat interface, and get answers based **only on the file's content**, with the source pages shown under each answer.
 
 ## How it works
