@@ -14,7 +14,7 @@ Question → embedding → top-k similar chunks → Gemini → Answer + sources
 
 1. **Load**: extract text from each page with `pypdf`.
 2. **Chunk**: split each page into ~500-character pieces (50 overlap), keeping the page number.
-3. **Embed**: convert chunks to vectors with `all-MiniLM-L6-v2` (sentence-transformers).
+3. **Embed**: convert chunks to vectors with `intfloat/multilingual-e5-base` (sentence-transformers), which handles Arabic and English.
 4. **Store**: save vectors, text and page metadata in ChromaDB.
 5. **Retrieve**: embed the question and fetch the closest chunks.
 6. **Generate**: send the chunks and the question to Gemini, which answers from the context only.
@@ -77,10 +77,23 @@ streamlit run app.py
 
 Then upload a PDF from the sidebar and start asking questions.
 
+## Retrieval evaluation
+
+Share of questions whose correct passage is in the top 4 results, on a small hand-made set (`eval/questions.json`: 20 passages about data structures, each with one Arabic and one English question):
+
+| Embedding model | Arabic → Arabic | Arabic → English | English → English |
+|---|---|---|---|
+| `all-MiniLM-L6-v2` (before) | 8/20 | 5/20 | 19/20 |
+| `paraphrase-multilingual-MiniLM-L12-v2` | 11/20 | 11/20 | 19/20 |
+| `multilingual-e5-small` | 12/20 | 11/20 | 18/20 |
+| **`multilingual-e5-base` (used)** | **18/20** | **16/20** | **20/20** |
+
+Reproduce with `python eval/retrieval_eval.py intfloat/multilingual-e5-base`.
+
 ## Notes
 
 - Scanned PDFs (images) return empty text. They need OCR first (e.g. `pytesseract`).
-- The default embedding model works best with English. For Arabic content use `paraphrase-multilingual-MiniLM-L12-v2`.
+- The embedding model is about 1.1 GB and is downloaded on the first run.
 - Gemini model names change over time. If you get a `404 NOT_FOUND`, update `GEMINI_MODEL` in `.env`.
 - Uploading a new PDF replaces your previous one. Each user session has its own collection, and nothing is kept after the app restarts.
 

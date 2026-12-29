@@ -6,11 +6,16 @@ import streamlit as st
 
 @st.cache_resource
 def get_model():
-    return SentenceTransformer("all-MiniLM-L6-v2")
+    return SentenceTransformer("intfloat/multilingual-e5-base")
 
 model = get_model()
 
 
 def embed_chunks(chunks):
-    texts = [c["text"] for c in chunks]
-    return model.encode(texts, show_progress_bar=True)
+    # E5 models expect "passage: " before documents and "query: " before questions
+    texts = ["passage: " + c["text"] for c in chunks]
+    return model.encode(texts, normalize_embeddings=True, show_progress_bar=True)
+
+
+def embed_question(question):
+    return model.encode("query: " + question, normalize_embeddings=True)
