@@ -24,7 +24,7 @@ Question → embedding → top-k similar chunks → Gemini → Answer + sources
 | PDF parsing | pypdf |
 | Chunking | langchain-text-splitters |
 | Embeddings | sentence-transformers |
-| Vector DB | ChromaDB (persistent) |
+| Vector DB | ChromaDB (in-memory, one collection per user session) |
 | LLM | Google Gemini API |
 | UI | Streamlit |
 
@@ -35,7 +35,6 @@ chat_with_bdf/
 ├── app.py                  # Streamlit chat UI
 ├── requirements.txt
 ├── .env                   
-├── chroma_db/            
 └── src/
     ├── __init__.py
     └── modules/
@@ -81,7 +80,7 @@ Then upload a PDF from the sidebar and start asking questions.
 - Scanned PDFs (images) return empty text. They need OCR first (e.g. `pytesseract`).
 - The default embedding model works best with English. For Arabic content use `paraphrase-multilingual-MiniLM-L12-v2`.
 - Gemini model names change over time. If you get a `404 NOT_FOUND`, update `GEMINI_MODEL` in `.env`.
-- Uploading a new PDF replaces the previous one in the vector store.
+- Uploading a new PDF replaces your previous one. Each user session has its own collection, and nothing is kept after the app restarts.
 
 ## Ideas for improvement
 

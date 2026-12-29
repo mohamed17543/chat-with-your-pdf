@@ -1,5 +1,4 @@
 import pandas as pd
-from transformers import pipeline
 import io
 from pypdf import PdfReader
 

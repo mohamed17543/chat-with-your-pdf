@@ -1,12 +1,12 @@
-from src.modules.Vectordb import collection
+from src.modules.Vectordb import get_collection
 from src.modules import model
 
 # retrieve
 
-def retrieve(question, top_k=1):
+def retrieve(question, top_k=4):
     q_vector = model.encode(question).tolist()
 
-    results = collection.query(
+    results = get_collection().query(
         query_embeddings=[q_vector],
         n_results=top_k,
     )
